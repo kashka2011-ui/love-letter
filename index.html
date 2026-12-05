@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Letter For You 💗</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe0ed, #fff5fa);
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+.scene { padding: 20px; }
+
+h1 { color: #bd5483; }
+
+.subtitle { color: #a45a7c; }
+
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 170px;
+  margin: 100px auto 30px;
+  cursor: pointer;
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: #e99cbd;
+  border-radius: 5px;
+}
+
+.letter {
+  position: absolute;
+  background: #fffafa;
+  width: 220px;
+  height: 145px;
+  left: 20px;
+  bottom: 5px;
+  z-index: 2;
+  transition: 1s;
+  overflow: hidden;
+  border: 2px solid #f4c1d5;
+  color: #bb527f;
+}
+
+.letter-content { padding: 10px; }
+
+.letter-content h2 { font-size: 19px; }
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 95px solid #d879a5;
+  transform-origin: top;
+  transition: .7s;
+  z-index: 4;
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  background: #f1aecb;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.heart {
+  position: absolute;
+  top: 65px;
+  left: 116px;
+  color: #c94780;
+  font-size: 30px;
+  z-index: 5;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .letter {
+  transform: translateY(-135px);
+  height: 220px;
+  z-index: 2;
+  transition-delay: .3s;
+}
+
+.envelope.open .heart { opacity: 0; }
+
+button {
+  background: #d96e9d;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+}
+
+.hint { color: #b76b8d; }
+</style>
+</head>
+
+<body>
+<div class="scene">
+  <h1>A Little Letter For You 💌</h1>
+  <p class="subtitle">Someone has something to tell you...</p>
+
+  <div class="envelope" id="envelope">
+    <div class="back"></div>
+
+    <div class="letter">
+      <div class="letter-content">
+        <h2>Hey You! ♡</h2>
+        <p>You make my days brighter.</p>
+        <p>I'm so lucky to have you!</p>
+        <h2>I LOVE YOU 💗</h2>
+        <div style="font-size:30px">🐱</div>
+      </div>
+    </div>
+
+    <div class="flap"></div>
+    <div class="front"></div>
+    <div class="heart">♥</div>
+  </div>
+
+  <button id="openBtn">Open my letter 💗</button>
+  <p class="hint">Tap the envelope to open it!</p>
+</div>
+
+<script>
+const envelope = document.getElementById("envelope");
+const button = document.getElementById("openBtn");
+
+function toggleLetter() {
+  envelope.classList.toggle("open");
+  button.textContent = envelope.classList.contains("open")
+    ? "Close my letter 💗"
+    : "Open my letter 💗";
+}
+
+envelope.addEventListener("click", toggleLetter);
+button.addEventListener("click", toggleLetter);
+</script>
+</body>
+</html>
